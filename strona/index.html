@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceny w Warframe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--tlo:#dde3e8;--karta:#f4f7f9;--tusz:#14262f;--cichy:#51646f;--linia:#c2ccd3;--akcent:#0b6178;--pasek:#b9d3dc;--gora:#17693f;--dol:#a3362c}
+@media(prefers-color-scheme:dark){:root{--tlo:#13232c;--karta:#1b2f3a;--tusz:#e6edf1;--cichy:#9fb2bd;--linia:#334955;--akcent:#6cc3da;--pasek:#28505f;--gora:#74cf9c;--dol:#f0988d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tlo);color:var(--tusz);font:16px/1.45 Saira,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:28px 20px 60px}
+h1{font-size:2rem;line-height:1.1;font-weight:700;font-stretch:80%;margin:0 0 6px}
+p{margin:0;max-width:70ch}.cichy{color:var(--cichy)}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap;margin:26px 0 0;border-bottom:1px solid var(--linia)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--akcent);outline-offset:2px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;font-size:1.1rem;color:var(--cichy)}
+nav button[aria-pressed=true]{border-color:var(--akcent);color:var(--tusz);font-weight:600}
+.filtry{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:18px 0 14px}
+.filtry label{display:grid;gap:3px;font-size:.88rem;color:var(--cichy)}
+.filtry label.znacznik{display:flex;gap:8px;align-items:center;min-height:42px;font-size:1rem;color:var(--tusz)}
+.znacznik input{width:18px;height:18px;accent-color:var(--akcent)}
+select,input[type=search]{height:42px;padding:0 10px;font-size:1rem;color:var(--tusz);background:var(--karta);border:1px solid var(--linia);border-radius:3px}
+.szukaj{flex:1 1 180px}
+table{width:100%;border-collapse:collapse;background:var(--karta)}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--linia)}
+th{font-weight:500;font-size:.9rem;color:var(--cichy);padding:0}
+th button{background:none;border:0;padding:10px 12px;color:inherit;width:100%;text-align:inherit;white-space:nowrap}
+th[aria-sort=descending] button,th[aria-sort=ascending] button{color:var(--tusz);font-weight:700}
+th[aria-sort=descending] button::after{content:" ▼";font-size:.7em}
+th[aria-sort=ascending] button::after{content:" ▲";font-size:.7em}
+.nazwa{text-align:left;width:38%}
+td.nazwa button{background:none;border:0;padding:0;text-align:left;font-weight:600;font-size:1.05rem;line-height:1.25}
+td.nazwa button:hover{text-decoration:underline;text-underline-offset:3px}
+.wariant{display:block;font-size:.88rem;color:var(--cichy)}
+.cena{position:relative;min-width:120px;font-size:1.45rem;line-height:1;font-weight:700;font-stretch:80%;isolation:isolate}
+.cena i{position:absolute;z-index:-1;right:0;top:5px;bottom:5px;background:var(--pasek);border-radius:4px 0 0 4px}
+.kupowane{font-size:1.15rem;font-weight:600}
+.plus{color:var(--gora)}.minus{color:var(--dol)}
+.szczegoly td{text-align:left;padding:18px 12px 22px;background:var(--tlo)}
+.siatka{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:24px}
+.siatka dl{margin:0 0 12px}.siatka dt{font-size:.88rem;color:var(--cichy)}.siatka dd{margin:0 0 10px;font-weight:600}
+a{color:var(--akcent)}
+.wykres{position:relative}.wykres svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.wykres text{fill:var(--cichy);font-size:13px}
+.dymek{position:absolute;top:0;pointer-events:none;background:var(--tusz);color:var(--tlo);padding:3px 8px;border-radius:3px;font-size:.9rem;white-space:nowrap;transform:translateX(-50%)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--cichy)}
+.dni{columns:3 130px;font-size:.9rem;margin:8px 0 0;padding:0;list-style:none}
+.pusto{padding:32px 12px;background:var(--karta)}
+#wiecej{display:block;margin:18px auto;padding:10px 22px;background:var(--karta);border:1px solid var(--linia);border-radius:3px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ main{padding:20px 12px 40px}h1{font-size:1.65rem}nav{gap:2px 18px}
+ .filtry label:not(.znacznik){flex:1 1 44%}select,input[type=search]{width:100%}
+ .drugie{display:none}th button{white-space:normal}th,td{padding-inline:6px}th{padding:0}th button{padding-inline:6px;font-size:.84rem}.nazwa{width:auto}.cena{min-width:72px;font-size:1.25rem}
+ .siatka{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Ceny w Warframe</h1>
+<p id="stan" class="cichy">Wczytuję ceny…</p>
+<nav id="kategorie" aria-label="Kategorie"></nav>
+<div class="filtry">
+  <label class="szukaj">Szukaj<input id="szukaj" type="search" placeholder="np. Rhino"></label>
+  <label id="poleRanga">Ranga<select id="ranga"><option value="0">0 (świeży)</option><option value="max">Maksymalna</option><option value="">Obie</option></select></label>
+  <label>Sprzedających online<select id="sprz"><option value="5">co najmniej 5</option><option value="10">co najmniej 10</option><option value="3">co najmniej 3</option><option value="1">dowolnie</option></select></label>
+  <label>Cena od<select id="odCeny"><option value="0">dowolna</option><option value="10">10 platyny</option><option value="50">50 platyny</option><option value="100">100 platyny</option></select></label>
+  <label id="polePrime" class="znacznik"><input id="prime" type="checkbox">Tylko Prime</label>
+</div>
+<p id="info" class="cichy" aria-live="polite" style="margin-bottom:8px"></p>
+<table id="tabela" hidden><thead><tr id="naglowki"></tr></thead><tbody id="wiersze"></tbody></table>
+<p id="pusto" class="pusto" hidden></p>
+<button id="wiecej" hidden>Pokaż kolejne 100</button>
+<p class="cichy" style="margin-top:24px;font-size:.92rem">Wystawiane po: mediana z 5 najtańszych ofert graczy online. Kupowane po: mediana z ostatnich 7 dni sprzedaży zgłoszonych na warframe.market. Zmiana 7 dni porównuje ostatni tydzień z poprzednim, a 30 dni z tygodniem sprzed miesiąca. Ceny w platynie. Dane: <a href="https://warframe.market">warframe.market</a>. Strona fanowska, niezwiązana z Digital Extremes.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KAT=[['zestawy','Zestawy'],['czesci','Części'],['mody','Mody'],['arkana','Arkana'],['bronie','Całe bronie']];
+const KOL=[['nazwa','Przedmiot','nazwa'],['cena','Wystawiane po',''],['sprzedano','Kupowane po',''],['z7','7 dni',''],['z30','30 dni','drugie'],['dziennie','Sprzedaży dziennie','drugie'],['sprzedajacy','Sprzedających','drugie']];
+const historia={};let dane=null,kat='zestawy',sort='cena',malejaco=true,ile=100,otwarty=null;
+const nf=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const proc=v=>v==null?'–':(v>0?'+':v<0?'−':'')+nf.format(Math.abs(v))+'%';
+const dataPL=d=>new Date(d+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'short'});
+
+for(const [id,n] of KAT){const b=el('button','',n);b.dataset.k=id;b.onclick=()=>{kat=id;ile=100;otwarty=null;rysuj()};$('kategorie').append(b)}
+for(const [id,n,c] of KOL){const th=el('th',c),b=el('button','',n);th.dataset.s=id;th.scope='col';
+  b.onclick=()=>{if(sort===id)malejaco=!malejaco;else{sort=id;malejaco=id!=='nazwa'}ile=100;rysuj()};th.append(b);$('naglowki').append(th)}
+for(const id of ['szukaj','ranga','sprz','odCeny','prime'])$(id).addEventListener('input',()=>{ile=100;rysuj()});
+$('wiecej').onclick=()=>{ile+=100;rysuj()};
+
+function wybrane(){
+  const q=$('szukaj').value.trim().toLowerCase(),r=$('ranga').value,zRanga=kat==='mody'||kat==='arkana',zPrime=kat==='zestawy'||kat==='czesci';
+  return dane.pozycje.filter(p=>p.kat===kat&&p.sprzedajacy>=+$('sprz').value&&p.cena>=+$('odCeny').value
+    &&(!q||p.nazwa.toLowerCase().includes(q))&&(!zPrime||!$('prime').checked||p.prime)
+    &&(!zRanga||!r||p.ranga===null||(r==='max'?p.max:p.ranga===0)))
+   .sort((a,b)=>{const x=a[sort],y=b[sort];if(x==null||y==null)return (x==null)-(y==null);
+     const w=typeof x==='string'?x.localeCompare(y):x-y;return (malejaco?-w:w)||b.cena-a.cena});
+}
+function rysuj(){
+  if(!dane)return;
+  for(const b of $('kategorie').children)b.setAttribute('aria-pressed',b.dataset.k===kat);
+  for(const th of $('naglowki').children)th.dataset.s===sort?th.setAttribute('aria-sort',malejaco?'descending':'ascending'):th.removeAttribute('aria-sort');
+  $('poleRanga').hidden=!(kat==='mody'||kat==='arkana');$('polePrime').hidden=!(kat==='zestawy'||kat==='czesci');
+  const l=wybrane(),top=Math.max(1,...l.map(p=>p.cena)),tb=$('wiersze');tb.replaceChildren();
+  const brakZmian=/^z\d/.test(sort)&&l.length&&l.every(p=>p[sort]==null);
+  $('info').textContent=brakZmian?'Za mało historii, żeby policzyć tę zmianę.':'Pozycji: '+l.length;
+  for(const p of l.slice(0,ile)){
+    const tr=el('tr'),n=el('td','nazwa'),b=el('button','',p.nazwa);
+    b.setAttribute('aria-expanded',otwarty===p.klucz);
+    b.onclick=()=>{otwarty=otwarty===p.klucz?null:p.klucz;rysuj();[...tb.querySelectorAll('.nazwa button')].find(x=>x.dataset.k===p.klucz)?.focus({preventScroll:true})};
+    b.dataset.k=p.klucz;n.append(b);
+    const w=[p.ranga==null?'':'ranga '+p.ranga,p.podtyp&&p.podtyp!=='regular'?({unrevealed:'nieodkryty',revealed:'odkryty'}[p.podtyp]||p.podtyp):''].filter(Boolean).join(', ');
+    if(w)n.append(el('span','wariant',w));
+    const c=el('td','cena',nf.format(p.cena)),i=el('i');i.style.width=(p.cena/top*100)+'%';c.append(i);
+    tr.append(n,c,el('td','kupowane',p.sprzedano==null?'–':nf.format(p.sprzedano)));
+    for(const z of ['z7','z30'])tr.append(el('td',(z==='z7'?'':'drugie ')+(p[z]>0?'plus':p[z]<0?'minus':'cichy'),proc(p[z])));
+    tr.append(el('td','drugie',nf.format(p.dziennie)),el('td','drugie',p.sprzedajacy));tb.append(tr);
+    if(otwarty===p.klucz)tb.append(szczegoly(p));
+  }
+  $('tabela').hidden=!l.length;$('pusto').hidden=!!l.length;
+  $('pusto').textContent='Nic nie pasuje do filtrów. Zmniejsz wymaganą liczbę sprzedających albo wyczyść wyszukiwanie.';
+  $('wiecej').hidden=l.length<=ile;
+}
+function szczegoly(p){
+  const tr=el('tr','szczegoly'),td=el('td');td.colSpan=KOL.length;const s=el('div','siatka'),lewa=el('div'),dl=el('dl'),pr=el('div');
+  const dod=(a,b)=>dl.append(el('dt','',a),el('dd','',b));
+  dod('Najtańsze oferty online',p.oferty.map(o=>nf.format(o)).join(', '));
+  dod('Najlepsza oferta kupna',p.kupno==null?'brak':nf.format(p.kupno));
+  dod('Sprzedających online',p.sprzedajacy);
+  dod('Kupowane w ostatnim tygodniu po',p.sprzedano==null?'za mało sprzedaży':nf.format(p.sprzedano)+', około '+nf.format(p.dziennie)+' szt. dziennie');
+  dod('Zmiana 7 dni i 30 dni'+(p.zrodlo==='oferty'?' (z ofert)':''),proc(p.z7)+' / '+proc(p.z30));
+  dod('Sprawdzono',new Date(p.kiedy).toLocaleString('pl-PL',{dateStyle:'medium',timeStyle:'short'}));
+  const a=el('a','','Zobacz aktualne oferty');a.href='https://warframe.market/items/'+encodeURIComponent(p.slug);a.target='_blank';a.rel='noopener';
+  lewa.append(dl,a);s.append(lewa,pr);td.append(s);tr.append(td);
+  const h=historia[p.slug],pokaz=x=>{const s=x.sprzedaz[p.wariant],o=Object.entries(x.oferty[p.wariant]||{});
+    s&&Object.keys(s).length>1?wykres(pr,s,true):wykres(pr,Object.fromEntries(o.map(([d,c])=>[d,[c]])),false)};
+  if(h)pokaz(h);
+  else{pr.textContent='Wczytuję historię…';
+    fetch('dane/historia/'+encodeURIComponent(p.slug)+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{historia[p.slug]=h;pokaz(h)}).catch(()=>{pr.textContent='Nie udało się wczytać historii. Odśwież stronę.'})}
+  return tr;
+}
+function wykres(box,dni,sprzedane){
+  const opis=x=>nf.format(x[0])+(sprzedane?', '+x[1]+' szt.':'');
+  box.replaceChildren();const e=Object.entries(dni||{}).sort((a,b)=>a[0]<b[0]?-1:1);
+  if(e.length<2){box.append(el('p','cichy',e.length?'Jest dopiero jeden dzień historii. Wykres pojawi się jutro.':'Brak historii dla tego przedmiotu.'));return}
+  const W=innerWidth<720?360:640,H=230,L=46,R=14,T=30,B=28,t=e.map(x=>+new Date(x[0]+'T12:00')),v=e.map(x=>x[1][0]);
+  const surowy=Math.max(...v)/3,m=10**Math.floor(Math.log10(surowy)),krok=Math.max(1,[1,2,5,10].map(k=>k*m).find(k=>k>=surowy)),mx=Math.ceil(Math.max(...v)/krok)*krok;
+  const X=a=>L+(a-t[0])/(t.at(-1)-t[0])*(W-L-R),Y=a=>H-B-a/mx*(H-T-B),ns='http://www.w3.org/2000/svg';
+  const S=(n,at,tx)=>{const q=document.createElementNS(ns,n);for(const k in at)q.setAttribute(k,at[k]);if(tx!=null)q.textContent=tx;return q};
+  const svg=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Historia ceny w platynie, od '+dataPL(e[0][0])+' do '+dataPL(e.at(-1)[0])});
+  for(let g=0;g<=mx+1e-9;g+=krok)svg.append(S('line',{x1:L,x2:W-R,y1:Y(g),y2:Y(g),stroke:'var(--linia)'}),S('text',{x:L-8,y:Y(g)+4,'text-anchor':'end'},nf.format(g)));
+  svg.append(S('text',{x:L,y:H-6},dataPL(e[0][0])),S('text',{x:W-R,y:H-6,'text-anchor':'end'},dataPL(e.at(-1)[0])));
+  svg.append(S('path',{d:t.map((a,i)=>(i?'L':'M')+X(a).toFixed(1)+' '+Y(v[i]).toFixed(1)).join(''),fill:'none',stroke:'var(--akcent)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+  const pion=S('line',{y1:T,y2:H-B,stroke:'var(--cichy)',visibility:'hidden'}),kr=S('circle',{r:5,fill:'var(--akcent)',stroke:'var(--tlo)','stroke-width':2,cx:X(t.at(-1)),cy:Y(v.at(-1))});svg.append(pion,kr);
+  const w=el('div','wykres'),dy=el('div','dymek');dy.hidden=true;w.append(svg,dy);
+  svg.onpointermove=ev=>{const b=svg.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width*W;let i=0;t.forEach((a,j)=>{if(Math.abs(X(a)-x)<Math.abs(X(t[i])-x))i=j});
+    const q=X(t[i]);pion.setAttribute('x1',q);pion.setAttribute('x2',q);pion.setAttribute('visibility','visible');kr.setAttribute('cx',q);kr.setAttribute('cy',Y(v[i]));
+    dy.hidden=false;dy.textContent=dataPL(e[i][0])+': '+opis(e[i][1]);dy.style.left=Math.min(88,Math.max(12,q/W*100))+'%'};
+  svg.onpointerleave=()=>{dy.hidden=true;pion.setAttribute('visibility','hidden');kr.setAttribute('cx',X(t.at(-1)));kr.setAttribute('cy',Y(v.at(-1)))};
+  const d=el('details');d.append(el('summary','','Ceny dzień po dniu'));const ul=el('ul','dni');for(const [a,b] of [...e].reverse())ul.append(el('li','',dataPL(a)+': '+opis(b)));d.append(ul);
+  box.append(el('p','cichy',sprzedane?'Po ile kupowano, w platynie':'Po ile wystawiano, w platynie. Sprzedaży jest za mało na wykres.'),w,d);
+}
+fetch('dane/ceny.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{dane=d;
+  const g=(Date.now()-new Date(d.kiedy))/36e5;
+  $('stan').textContent='Ostatnie sprawdzenie: '+new Date(d.kiedy).toLocaleString('pl-PL',{dateStyle:'long',timeStyle:'short'})+(g>12?'. Dane są nieświeże, zajrzyj do zakładki Actions w repozytorium.':'');rysuj()})
+ .catch(()=>{$('stan').textContent='Nie ma jeszcze cen. Pierwsze zbieranie trwa zwykle 40 do 60 minut, potem odśwież stronę.'});
+</script>
+</body>
+</html>

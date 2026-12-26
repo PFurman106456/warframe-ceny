@@ -1,0 +1,67 @@
+name: Zbierz ceny i opublikuj stronę
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"   # co 4 godziny, 23 minuty po pełnej (czas UTC)
+  workflow_dispatch:         # przycisk "Run workflow"
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ceny
+  cancel-in-progress: false
+
+jobs:
+  ceny:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    environment:
+      name: github-pages
+      url: ${{ steps.publikacja.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Wczytaj dotychczasową historię
+        run: |
+          # Kod 2 znaczy, że gałęzi "dane" jeszcze nie ma (pierwsze uruchomienie).
+          # Każdy inny błąd przerywa pracę, żeby nie nadpisać historii pustym plikiem.
+          kod=0
+          git ls-remote --exit-code --heads origin dane > /dev/null || kod=$?
+          if [ "$kod" = 0 ]; then
+            git fetch --depth 1 origin dane
+            mkdir -p strona/dane
+            git archive FETCH_HEAD | tar -x -C strona/dane
+          elif [ "$kod" != 2 ]; then
+            exit "$kod"
+          fi
+
+      - name: Zbierz ceny
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet requests
+          /tmp/venv/bin/python zbieracz.py
+
+      - name: Zapisz historię na gałęzi "dane"
+        run: |
+          # Zawsze jeden commit, dzięki temu repozytorium nie puchnie.
+          url=$(git remote get-url origin)
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          cp -r strona/dane /tmp/dane && cd /tmp/dane
+          git init -q -b dane
+          git add .
+          git -c user.name="zbieracz" -c user.email="zbieracz@users.noreply.github.com" commit -q -m "Ceny $(date -u +'%F %H:%M') UTC"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push -q --force "$url" dane
+        env:
+          TOKEN: ${{ github.token }}
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: strona
+      - id: publikacja
+        uses: actions/deploy-pages@v5
